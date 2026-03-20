@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cathedral Digital — Websites & Apps for Local Businesses</title>
+  <meta name="description" content="Professional websites and apps for local businesses. Get online fast, look great, and grow — from £19/month." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #ffffff;
+      --accent: #c8a96e;       /* warm gold */
+      --accent-dark: #a8893e;
+      --mid: #1a1a2e;
+      --grey: #6b7280;
+      --light: #f9f7f4;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--white); }
+    nav a.cta-nav {
+      background: var(--accent);
+      color: var(--black);
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    nav a.cta-nav:hover { background: var(--accent-dark); }
+
+    /* HERO */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #ccc;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      font-family: sans-serif;
+    }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid #555;
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--light);
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      color: var(--grey);
+    }
+    .trust-bar span { display: flex; align-items: center; gap: 0.4rem; }
+    .trust-bar strong { color: var(--black); }
+
+    /* SECTION */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .subtitle {
+      font-family: sans-serif;
+      color: var(--grey);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* SERVICES GRID */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid #e5e5e5;
+      transition: box-shadow 0.2s;
+    }
+    .service-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      color: var(--grey);
+    }
+
+    /* HOW IT WORKS */
+    .steps { background: var(--black); color: var(--white); }
+    .steps h2, .steps .section-label { color: var(--white); }
+    .steps .subtitle { color: #aaa; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      counter-reset: step;
+    }
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding-left: 1rem;
+    }
+    .step::before {
+      content: "0" counter(step);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .step h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .step p { font-family: sans-serif; font-size: 0.9rem; color: #aaa; }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .price-card {
+      border: 2px solid #e5e5e5;
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: var(--black);
+      color: var(--white);
+    }
+    .badge {
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--black);
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .price-card .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin: 0.75rem 0 0.25rem;
+    }
+    .price-card .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--grey);
+    }
+    .price-card p {
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      color: var(--grey);
+      margin-bottom: 1.5rem;
+    }
+    .price-card.featured p { color: #aaa; }
+    .price-card ul {
+      list-style: none;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .price-card ul li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      color: #444;
+    }
+    .price-card.featured ul li { border-color: #333; color: #ddd; }
+    .price-card ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .price-card .btn-primary { display: block; text-align: center; }
+
+    /* FREE OFFER BANNER */
+    .free-banner {
+      background: var(--accent);
+      color: var(--black);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .free-banner h2 { color: var(--black); font-size: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: 0.75rem; }
+    .free-banner p { font-family: sans-serif; font-size: 1rem; max-width: 500px; margin: 0 auto 1.5rem; }
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-dark:hover { background: #222; }
+    .spots { font-family: sans-serif; font-size: 0.85rem; margin-top: 0.75rem; opacity: 0.7; }
+
+    /* WHO WE HELP */
+    .sectors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .sector-tag {
+      background: var(--light);
+      border: 1px solid #e5e5e5;
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-family: sans-serif;
+      font-size: 0.875rem;
+      color: #444;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; }
+    .faq-item { border-bottom: 1px solid #e5e5e5; padding: 1.25rem 0; }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .faq-item p { font-family: sans-serif; font-size: 0.95rem; color: var(--grey); }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: #888;
+      text-align: center;
+      padding: 2rem;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-logo { color: var(--accent); font-size: 1.1rem; font-family: Georgia, serif; margin-bottom: 0.5rem; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">Cathedral<span> Digital</span></a>
+    <a class="cta-nav" href="#contact">Get Started Free →</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Your business deserves a <em>great</em> website and app.</h1>
+    <p>We build professional websites and mobile apps for local businesses — fast, affordable, and built to convert.</p>
+    <div class="hero-actions">
+      <a href="#free-offer" class="btn-primary">Get 3 Months Free →</a>
+      <a href="#services" class="btn-ghost">See What We Build</a>
+    </div>
+  </header>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <span>🏆 <strong>Professional design</strong>, not templates</span>
+    <span>⚡ <strong>Live in days</strong>, not months</span>
+    <span>📱 <strong>Mobile-first</strong> always</span>
+    <span>💬 <strong>Real support</strong> from real people</span>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label">What We Do</p>
+      <h2>Everything your business needs online</h2>
+      <p class="subtitle">From a simple website to a full customer-facing app — we handle the whole thing.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3>Business Websites</h3>
+          <p>Fast, professional websites that look great and rank well on Google. Built to bring in enquiries, not just exist.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>Mobile Apps</h3>
+          <p>iOS and Android apps for your customers — booking systems, loyalty cards, ordering, or anything bespoke to your business.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛒</div>
+          <h3>Online Shops</h3>
+          <p>Sell your products or services online. Simple checkout, inventory management, and payment processing built in.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Booking & CRM</h3>
+          <p>Let customers book appointments or jobs online. Automatic confirmations, reminders, and a simple dashboard for you.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>SEO & Visibility</h3>
+          <p>Get found on Google. We handle technical SEO, local listings, and content so customers can actually find you.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Ongoing Support</h3>
+          <p>Updates, fixes, hosting, backups — all handled. You focus on your business, we keep your digital presence running.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps" id="how">
+    <div class="container">
+      <p class="section-label">How It Works</p>
+      <h2>Live in days, not months</h2>
+      <p class="subtitle">No jargon, no faff. Just a simple process that gets you online fast.</p>
+      <div class="steps-grid">
+        <div class="step">
+          <h3>Tell us about your business</h3>
+          <p>A short call or form — we learn what you do, who your customers are, and what you need.</p>
+        </div>
+        <div class="step">
+          <h3>We design & build</h3>
+          <p>Our team builds your site or app. You get regular updates and can give feedback at every stage.</p>
+        </div>
+        <div class="step">
+          <h3>You review & approve</h3>
+          <p>You see the finished product before anything goes live. We tweak until it's exactly right.</p>
+        </div>
+        <div class="step">
+          <h3>Go live & grow</h3>
+          <p>We launch it, handle hosting, and stay on hand for updates. You just run your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE OFFER -->
+  <div class="free-banner" id="free-offer">
+    <h2>🎉 Get your website free for 3 months</h2>
+    <p>We're offering 5 local businesses a fully built, professional website — no upfront cost, completely free for 3 months. Then just £19/month after that.</p>
+    <a href="#contact" class="btn-dark">Claim Your Spot →</a>
+    <p class="spots">⚠️ Only 5 spots available. No obligation, no credit card required.</p>
+  </div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <p class="section-label">Pricing</p>
+      <h2>Simple, honest pricing</h2>
+      <p class="subtitle">No hidden fees. No long contracts. Just great digital presence at a fair price.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter Website</h3>
+          <div class="price">£19<span>/mo</span></div>
+          <p>Perfect for small businesses that need a clean, professional web presence.</p>
+          <ul>
+            <li>Up to 5 pages</li>
+            <li>Mobile-optimised design</li>
+            <li>Contact form + Google Maps</li>
+            <li>Basic SEO setup</li>
+            <li>Hosting & backups included</li>
+            <li>1 round of edits/month</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="badge">Most Popular</div>
+          <h3>Business Pro</h3>
+          <div class="price">£49<span>/mo</span></div>
+          <p>For businesses that want to generate leads, take bookings, and stand out online.</p>
+          <ul>
+            <li>Up to 15 pages</li>
+            <li>Online booking or enquiry system</li>
+            <li>Google Business optimisation</li>
+            <li>Full SEO + monthly reporting</li>
+            <li>Priority support</li>
+            <li>Unlimited minor edits</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started →</a>
+        </div>
+        <div class="price-card">
+          <h3>App + Web</h3>
+          <div class="price">£99<span>/mo</span></div>
+          <p>A full digital package — website, customer-facing app, and CRM for growing businesses.</p>
+          <ul>
+            <li>Everything in Business Pro</li>
+            <li>iOS + Android app</li>
+            <li>Push notifications</li>
+            <li>Customer accounts & loyalty</li>
+            <li>Bespoke integrations</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section style="background: var(--light); padding: 4rem 2rem;">
+    <div class="container">
+      <p class="section-label">Who We Help</p>
+      <h2>Built for local and independent businesses</h2>
+      <p class="subtitle">Whether you're a sole trader or a growing team, we've helped businesses like yours get online and grow.</p>
+      <div class="sectors">
+        <span class="sector-tag">🍕 Restaurants & Takeaways</span>
+        <span class="sector-tag">💇 Salons & Barbers</span>
+        <span class="sector-tag">🔧 Tradespeople & Contractors</span>
+        <span class="sector-tag">🏋️ Gyms & Fitness Studios</span>
+        <span class="sector-tag">🏡 Estate Agents</span>
+        <span class="sector-tag">⚖️ Solicitors & Accountants</span>
+        <span class="sector-tag">🛍️ Retail & E-commerce</span>
+        <span class="sector-tag">🚗 Car Dealerships & Garages</span>
+        <span class="sector-tag">🏥 Healthcare & Clinics</span>
+        <span class="sector-tag">📦 Couriers & Delivery</span>
+        <span class="sector-tag">🎓 Tutors & Training</span>
+        <span class="sector-tag">+ Many more</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <p class="section-label">FAQs</p>
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Do I need to do anything technical?</h3>
+          <p>No. We handle everything — design, build, hosting, domain setup, and ongoing maintenance. You don't need any technical knowledge.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How long does it take?</h3>
+          <p>Most websites are live within 5–10 working days. More complex builds or apps take 3–6 weeks depending on scope.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens after the 3 free months?</h3>
+          <p>You simply continue at the standard monthly rate (from £19/mo). No surprise costs, no long-term lock-in — cancel any time with 30 days notice.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I use my existing domain?</h3>
+          <p>Yes — we'll connect your existing domain, or help you register a new one if needed.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do you build apps for all types of business?</h3>
+          <p>Yes. We've built booking apps, loyalty apps, ordering systems, and bespoke tools. Get in touch and we'll tell you what's possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--black); color: var(--white);">
+    <div class="container" style="text-align: center; max-width: 600px;">
+      <p class="section-label" style="color: var(--accent);">Get In Touch</p>
+      <h2 style="color: var(--white);">Ready to get started?</h2>
+      <p style="font-family: sans-serif; color: #aaa; margin-bottom: 2rem;">Tell us about your business and we'll get back to you within one working day.</p>
+      <form style="display: grid; gap: 1rem; text-align: left;">
+        <input type="text" placeholder="Your name" style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: white; font-size: 1rem;" />
+        <input type="text" placeholder="Business name" style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: white; font-size: 1rem;" />
+        <input type="email" placeholder="Email address" style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: white; font-size: 1rem;" />
+        <input type="tel" placeholder="Phone number (optional)" style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: white; font-size: 1rem;" />
+        <select style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: #aaa; font-size: 1rem;">
+          <option value="">What do you need?</option>
+          <option>Starter Website (£19/mo)</option>
+          <option>Business Pro (£49/mo)</option>
+          <option>App + Web (£99/mo)</option>
+          <option>Free 3-month offer</option>
+          <option>Not sure yet</option>
+        </select>
+        <textarea placeholder="Tell us a bit about your business..." rows="4" style="padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: white; font-size: 1rem; resize: vertical;"></textarea>
+        <button type="submit" style="background: var(--accent); color: var(--black); padding: 1rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s;">Send Message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cathedral Digital</div>
+    <p>Websites & apps for businesses that mean business.</p>
+    <p style="margin-top: 1rem;">© 2026 Cathedral Digital · <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+  </footer>
+
+
+  <!-- Cathedral Digital AI Chat Widget -->
+  <script>
+    window.CathedralChat = {
+      accent: '#c8a96e',
+      dark: '#0d0d0d',
+    };
+  </script>
+  <script src="chat-widget.js" defer></script>
+
+</body>
+</html>
